@@ -122,7 +122,6 @@ Le projet est configure pour utiliser `ministral-3b` par defaut. Vous pouvez uti
 |--------|-------------|----------|-------|
 | `ministral-3b` | 4 Go | `ollama pull ministral-3b` | Leger, ideal pour laptops |
 | `gpt-oss:20b` | 16 Go | `ollama pull gpt-oss:20b` | Plus performant, serveurs |
-| `gpt-oss:30b-32k` | 24 Go | `ollama pull gpt-oss:30b-32k` | Contexte etendu (32k tokens) |
 
 #### Telecharger le modele
 
