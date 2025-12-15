@@ -1,0 +1,85 @@
+Jean Dupont
+Étudiant en Master 2 Intelligence Artificielle et Data Science
+Email: jean.dupont@email.com | Tél: +33 6 12 34 56 78
+GitHub: github.com/jeandupont | LinkedIn: linkedin.com/in/jeandupont
+
+FORMATION
+---------
+2023-2025: Master Intelligence Artificielle et Data Science
+           Université de La Réunion
+
+2020-2023: Licence Informatique
+           Université de La Réunion
+
+COMPÉTENCES TECHNIQUES
+----------------------
+Langages de programmation:
+- Python (avancé): 3 ans d'expérience
+- SQL, JavaScript
+
+Frameworks et bibliothèques ML/AI:
+- TensorFlow et Keras pour le deep learning
+- PyTorch pour les réseaux de neurones
+- Scikit-learn pour le machine learning classique
+- Pandas et NumPy pour l'analyse de données
+- Matplotlib et Seaborn pour la visualisation
+
+Outils et technologies:
+- Docker pour la conteneurisation
+- Git et GitHub pour le versioning
+- Linux (Ubuntu) - utilisation quotidienne
+- Jupyter Notebook
+- VS Code
+
+Domaines d'expertise:
+- Machine Learning et Deep Learning
+- Traitement du langage naturel (NLP)
+- Computer Vision
+- Data Analysis et visualisation
+
+Cybersécurité:
+- Notions de base en sécurité informatique
+- Connaissance des principes de détection d'anomalies
+- Intérêt pour la cybersécurité appliquée à l'IA
+
+PROJETS
+-------
+Détection d'intrusions par Machine Learning (2024)
+- Développement d'un système de détection d'anomalies réseau
+- Utilisation de Random Forest et réseaux de neurones
+- Précision de 94% sur le dataset KDD Cup 99
+- Technologies: Python, Scikit-learn, Pandas
+
+Classification d'images médicales (2023)
+- CNN avec TensorFlow pour détecter des tumeurs
+- Dataset de 10,000 images médicales
+- Déploiement avec Docker
+- Technologies: Python, TensorFlow, Docker
+
+Chatbot intelligent (2023)
+- NLP avec transformers (BERT)
+- Interface web avec Flask
+- Technologies: Python, PyTorch, Flask
+
+EXPÉRIENCES
+-----------
+Stage Data Scientist - Startup TechVision (été 2024)
+- Analyse de données clients avec Pandas
+- Création de modèles prédictifs avec Scikit-learn
+- Automatisation de pipelines de données
+
+Assistant de recherche - Université (2023-2024)
+- Recherche en deep learning appliqué
+- Publication d'un article scientifique
+
+LANGUES
+-------
+Français: Langue maternelle
+Anglais: Courant (TOEIC 850)
+
+CENTRES D'INTÉRÊT
+-----------------
+- Veille technologique en IA et cybersécurité
+- Participation à des CTF (Capture The Flag)
+- Contributions open source sur GitHub
+- Hackathons et compétitions Kaggle

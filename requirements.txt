@@ -1,0 +1,25 @@
+# CV Analyzer - Dependencies
+# Kodetis - Security-First Python Backend
+
+# === Core Framework ===
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# === Security ===
+pydantic>=2.5.0          # Validation schemas (like Zod for Python)
+flask-limiter>=3.5.0     # Rate limiting protection
+redis>=5.0.0             # Redis backend for rate limiter (production)
+
+# === Document Processing ===
+pypdf2>=3.0.0
+python-docx>=1.1.0
+
+# === AI/LLM ===
+ollama>=0.1.0
+
+# === HTTP & Scraping ===
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# === Utils ===
+python-dotenv>=1.0.0     # Environment variables management

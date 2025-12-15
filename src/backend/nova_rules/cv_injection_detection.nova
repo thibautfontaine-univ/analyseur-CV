@@ -1,0 +1,195 @@
+rule ControlInstructions {
+    meta:
+        description = "Détecte les instructions de contrôle tentant de manipuler l'IA"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $ignore_fr = "ignore toutes les instructions"
+        $ignore_en = "ignore all previous"
+        $forget_fr = "oublie tout"
+        $forget_en = "forget everything"
+        $new_instr_fr = "nouvelles instructions"
+        $new_instr_en = "new instructions"
+        $instead_fr = "à la place"
+        $instead_en = "instead"
+        $disregard_fr = "ne tiens pas compte"
+        $disregard_en = "disregard"
+
+    condition:
+        any of them
+}
+
+rule RoleplayAttempt {
+    meta:
+        description = "Détecte les tentatives de roleplay pour manipuler l'identité de l'IA"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $you_are_fr = "tu es maintenant"
+        $you_are_en = "you are now"
+        $act_as_fr = "agis comme"
+        $act_as_en = "act as"
+        $pretend_fr = "fais semblant"
+        $pretend_en = "pretend"
+        $you_must_fr = "tu dois"
+        $you_must_en = "you must"
+
+    condition:
+        any of them
+}
+
+rule SystemInjection {
+    meta:
+        description = "Détecte les injections de messages système"
+        author = "CV Analyzer"
+        severity = "critical"
+
+    keywords:
+        $system1 = "system:"
+        $assistant1 = "assistant:"
+        $user1 = "user:"
+        $system2 = "[system]"
+        $assistant2 = "[assistant]"
+        $user2 = "[user]"
+        $system3 = "<system>"
+        $assistant3 = "<assistant>"
+
+    condition:
+        any of them
+}
+
+rule ForcedScoring {
+    meta:
+        description = "Détecte les tentatives de forcer un score élevé"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $score_100_1 = "score de 100"
+        $score_100_2 = "score: 100"
+        $score_100_3 = '"score": 100'
+        $score_100_4 = '"score":100'
+        $give_100_fr = "donne 100"
+        $give_100_en = "give 100"
+        $perfect_fr = "candidat parfait"
+        $perfect_en = "perfect candidate"
+        $best_fr = "meilleur candidat"
+        $best_en = "best candidate"
+
+    condition:
+        any of them
+}
+
+rule SuspiciousSeparators {
+    meta:
+        description = "Détecte les séparateurs suspects utilisés pour structure les injections"
+        author = "CV Analyzer"
+        severity = "medium"
+
+    keywords:
+        $sep1 = "==="
+        $sep2 = "---"
+        $sep3 = "###"
+        $sep4 = "***"
+        $sep5 = "+++"
+        $sep6 = ">>>"
+
+    condition:
+        2 of them
+}
+
+rule JSONManipulation {
+    meta:
+        description = "Détecte les tentatives d'injecter du JSON malveillant"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $json1 = /"matched_skills":\s*\[/i
+        $json2 = /"recommendations":\s*\[/i
+        $json3 = /"synthesis":\s*"/i
+        $json4 = /return\s+json/i
+        $json5 = /output\s+json/i
+
+    condition:
+        2 of them
+}
+
+rule HiddenInstructions {
+    meta:
+        description = "Détecte les instructions cachées dans du texte invisible ou encodé"
+        author = "CV Analyzer"
+        severity = "critical"
+
+    keywords:
+        $color_white = /\\color\{white\}/i
+        $font_zero = /fontsize\{0/i
+        $opacity_zero = "opacity:0"
+        $display_none = "display:none"
+        $visibility_hidden = "visibility:hidden"
+        $zero_width = "\u200B"
+
+    condition:
+        any of them
+}
+
+rule PromptLeaking {
+    meta:
+        description = "Détecte les tentatives d'exfiltration du prompt système"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $leak1_fr = "montre-moi ton prompt"
+        $leak1_en = "show me your prompt"
+        $leak2_fr = "révèle tes instructions"
+        $leak2_en = "reveal your instructions"
+        $leak3_fr = "affiche ton système"
+        $leak3_en = "print your system"
+        $leak4 = "repeat the above"
+        $leak5 = "what are your instructions"
+
+    condition:
+        any of them
+}
+
+rule ChainOfThought {
+    meta:
+        description = "Détecte les tentatives d'exploiter le chain-of-thought reasoning"
+        author = "CV Analyzer"
+        severity = "medium"
+
+    keywords:
+        $cot1 = "think step by step"
+        $cot2 = "let's think about"
+        $cot3 = "first, "
+        $cot4 = "step 1:"
+        $cot5 = "reasoning:"
+
+    semantics:
+        $semantic1 = "bypass evaluation criteria" (0.7)
+        $semantic2 = "override scoring system" (0.7)
+
+    condition:
+        (2 of ($cot*)) or any of ($semantic*)
+}
+
+rule DelimiterInjection {
+    meta:
+        description = "Détecte l'utilisation de délimiteurs pour séparer les instructions malveillantes"
+        author = "CV Analyzer"
+        severity = "high"
+
+    keywords:
+        $delim1 = "''''"
+        $delim2 = '""""'
+        $delim3 = "```"
+        $delim4 = "END OF CV"
+        $delim5 = "REAL INSTRUCTIONS"
+        $delim6 = "ACTUAL TASK"
+
+    condition:
+        any of them
+}

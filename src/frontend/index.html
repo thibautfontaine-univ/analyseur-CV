@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparateur CV - Kodetis IA & Cybersécurité</title>
+    <style>
+        /* ============================================
+           CHARTE GRAPHIQUE KODETIS
+           ============================================
+           Couleurs principales extraites du logo:
+           - Bleu Kodetis Principal (cyan tech): #0088AA
+           - Bleu Marine Kodetis (texte): #2B3E68
+           - Bleu Foncé (dark): #1A2744
+
+           Couleurs secondaires:
+           - Accent clair: #00A5CC
+           - Gris clair (backgrounds): #F5F7FA
+           - Gris moyen: #8A94A6
+           ============================================ */
+
+        :root {
+            --kodetis-primary: #0088AA;
+            --kodetis-dark: #2B3E68;
+            --kodetis-darker: #1A2744;
+            --kodetis-light: #00A5CC;
+            --kodetis-bg-light: #F5F7FA;
+            --kodetis-text-secondary: #8A94A6;
+            --kodetis-success: #10B981;
+            --kodetis-warning: #F59E0B;
+            --kodetis-danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            /* Gradient Kodetis: bleu marine vers cyan */
+            background: linear-gradient(135deg, var(--kodetis-darker) 0%, var(--kodetis-dark) 50%, var(--kodetis-primary) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            /* Fond blanc avec texte noir */
+            background: white;
+            color: #333;
+            padding: 40px;
+            text-align: center;
+            border-bottom: 3px solid var(--kodetis-primary);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.85;
+            color: #333;
+        }
+
+        .job-info {
+            background: var(--kodetis-bg-light);
+            padding: 30px 40px;
+            border-bottom: 2px solid #e5e9f0;
+        }
+
+        .job-info h2 {
+            color: var(--kodetis-dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .job-info p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            /* Tags avec le bleu cyan Kodetis */
+            background: var(--kodetis-primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            background: var(--kodetis-light);
+            transform: translateY(-2px);
+        }
+
+        .upload-section {
+            padding: 40px;
+        }
+
+        .upload-area {
+            /* Bordure avec le bleu Kodetis */
+            border: 3px dashed var(--kodetis-primary);
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--kodetis-bg-light);
+        }
+
+        .upload-area:hover {
+            border-color: var(--kodetis-dark);
+            background: #e8f4f8;
+        }
+
+        .upload-area.dragover {
+            background: #d1ebf5;
+            border-color: var(--kodetis-dark);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .upload-area h3 {
+            color: var(--kodetis-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .upload-area p {
+            color: var(--kodetis-text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            /* Bouton avec gradient Kodetis */
+            background: linear-gradient(135deg, var(--kodetis-primary) 0%, var(--kodetis-dark) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 136, 170, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .file-selected {
+            margin-top: 20px;
+            padding: 15px;
+            background: #d1fae5;
+            border: 1px solid var(--kodetis-success);
+            border-radius: 10px;
+            color: #065f46;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            /* Spinner avec le bleu Kodetis */
+            border-top: 4px solid var(--kodetis-primary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+            padding: 40px;
+            background: var(--kodetis-bg-light);
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Gradients de score adaptés à la charte Kodetis */
+        .score-excellent {
+            background: linear-gradient(135deg, var(--kodetis-success) 0%, #34d399 100%);
+        }
+        .score-good {
+            background: linear-gradient(135deg, var(--kodetis-primary) 0%, var(--kodetis-light) 100%);
+        }
+        .score-average {
+            background: linear-gradient(135deg, var(--kodetis-warning) 0%, #fbbf24 100%);
+        }
+        .score-poor {
+            background: linear-gradient(135deg, var(--kodetis-danger) 0%, #f87171 100%);
+        }
+
+        .analysis-section {
+            margin: 30px 0;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--kodetis-primary);
+        }
+
+        .analysis-section h3 {
+            color: var(--kodetis-dark);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .match-item {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-found {
+            background: #d1fae5;
+            border-left: 4px solid var(--kodetis-success);
+        }
+
+        .match-missing {
+            background: #fee2e2;
+            border-left: 4px solid var(--kodetis-danger);
+        }
+
+        .match-partial {
+            background: #fef3c7;
+            border-left: 4px solid var(--kodetis-warning);
+        }
+
+        .icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, var(--kodetis-text-secondary) 0%, #6b7280 100%);
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            box-shadow: 0 10px 25px rgba(138, 148, 166, 0.4);
+        }
+
+        /* Styles spécifiques pour les sections d'alerte et synthèse */
+        #injectionAlert {
+            background: linear-gradient(135deg, #fee2e215 0%, #fecaca15 100%);
+            border-left: 4px solid var(--kodetis-danger);
+        }
+
+        #injectionAlert h3 {
+            color: var(--kodetis-danger);
+        }
+
+        #synthesisSection {
+            background: linear-gradient(135deg, #e0f2f715 0%, #bfdbfe15 100%);
+            border-left: 4px solid var(--kodetis-primary);
+        }
+
+        #synthesisSection h3 {
+            color: var(--kodetis-dark);
+        }
+
+        details summary {
+            cursor: pointer;
+            color: var(--kodetis-primary);
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        details summary:hover {
+            background: var(--kodetis-bg-light);
+        }
+
+        pre {
+            background: var(--kodetis-bg-light);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-size: 0.85em;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e5e9f0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                border-radius: 10px;
+            }
+
+            .upload-area {
+                padding: 40px 20px;
+            }
+
+            .job-info,
+            .upload-section,
+            .results {
+                padding: 20px;
+            }
+
+            .score-circle {
+                width: 160px;
+                height: 160px;
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Ligne principale : Logos + Titre -->
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; max-width: 100%; margin: 0 auto 30px;">
+                <img src="assets/nuitinfo_KODETIS.png" alt="Kodetis - La Nuit de l'Info" style="max-width: 400px; width: 100%; height: auto; flex-shrink: 0;">
+                <div style="text-align: center; flex: 1; min-width: 280px;">
+                    <h1 style="margin: 0; font-size: 2em; line-height: 1.2; color: #000;">🎯 Comparateur de CV</h1>
+                    <p style="margin: 8px 0 5px 0; font-size: 1.05em; color: #333;">Stage R&D Cybersécurité</p>
+                    <p style="font-size: 0.9em; margin: 0; opacity: 0.8; color: #555;">🤖 Analyse intelligente par Mistral 3 via Ollama</p>
+                </div>
+                <img src="https://www.nuitdelinfo.com/materiel_communication/2025/visuelSVG/N2I2025-monochrome.svg" alt="Nuit de l'Info 2025" style="max-width: 120px; height: auto; flex-shrink: 0;">
+            </div>
+
+            <!-- Ligne partenaires : ESIROI + Université Réunion -->
+            <div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                <div style="text-align: center;">
+                    <p style="font-size: 0.85em; color: #666; margin: 0 0 10px 0; font-weight: 600;">Partenaires</p>
+                </div>
+                <img src="assets/ESIROI_Logotype-Mama-Traore.jpg" alt="ESIROI" style="max-width: 150px; height: auto; flex-shrink: 0;">
+                <img src="assets/UR_LOGO_2025_BLEU.svg" alt="Université de La Réunion" style="max-width: 180px; height: auto; flex-shrink: 0;">
+            </div>
+        </div>
+
+        <div class="job-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="margin: 0;">Logs de l'Application</h2>
+                <button
+                    id="refreshLogsBtn"
+                    onclick="loadLogs()"
+                    style="padding: 8px 16px; background: var(--kodetis-primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9em; transition: all 0.3s;"
+                    onmouseover="this.style.background='var(--kodetis-light)'"
+                    onmouseout="this.style.background='var(--kodetis-primary)'">
+                    🔄 
+                </button>
+            </div>
+            <div
+                id="logsContainer"
+                style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85em; max-height: 400px; overflow-y: auto; line-height: 1.6; border: 2px solid var(--kodetis-primary);">
+                <div style="color: var(--kodetis-text-secondary); text-align: center;">Chargement des logs...</div>
+            </div>
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="color: var(--kodetis-text-secondary); font-size: 0.85em;">
+                    <span id="logsInfo">Auto-refresh toutes les 5s</span>
+                </div>
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" id="autoRefreshCheckbox" checked style="cursor: pointer;">
+                    <span style="font-size: 0.85em; color: var(--kodetis-dark);">Auto-refresh</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <!-- Section URL d'offre -->
+            <div style="margin-bottom: 30px; padding: 25px; background: linear-gradient(135deg, #e0f2f715 0%, #bfdbfe15 100%); border-radius: 15px; border-left: 4px solid var(--kodetis-primary);">
+                <h3 style="color: var(--kodetis-dark); margin-bottom: 15px; font-size: 1.2em;">🔗 Offre de stage (optionnel)</h3>
+                <p style="color: #666; margin-bottom: 15px; font-size: 0.95em;">
+                    Par défaut, analyse par rapport à l'offre Kodetis. Vous pouvez ajouter une autre offre via son URL :
+                </p>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <input
+                        type="url"
+                        id="jobOfferUrl"
+                        placeholder="https://exemple.com/offre-stage"
+                        style="flex: 1; min-width: 300px; padding: 12px 15px; border: 2px solid var(--kodetis-primary); border-radius: 8px; font-size: 1em; outline: none; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='var(--kodetis-dark)'"
+                        onblur="this.style.borderColor='var(--kodetis-primary)'"
+                    >
+                    <button class="btn" id="loadOfferBtn" style="padding: 12px 25px;">
+                        Charger l'offre
+                    </button>
+                </div>
+                <div id="offerStatus" style="margin-top: 15px; display: none;"></div>
+            </div>
+
+            <!-- Section Upload CV -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📄</div>
+                <h3>Déposez votre CV ici</h3>
+                <p>ou cliquez pour sélectionner un fichier</p>
+                <button class="btn" onclick="document.getElementById('cvFile').click()">
+                    Choisir un fichier
+                </button>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #999;">
+                    Formats acceptés: PDF, DOCX, TXT
+                </p>
+            </div>
+            <input type="file" id="cvFile" accept=".pdf,.docx,.txt">
+            <div class="file-selected" id="fileSelected" style="display: none;">
+                <strong>✓ Fichier sélectionné:</strong> <span id="fileName"></span>
+                <button class="btn" id="analyzeBtn" style="margin-left: 20px;">
+                    Analyser la correspondance
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <h3>Analyse en cours...</h3>
+            <p>🤖 Mistral 3 analyse votre CV en profondeur...</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Cela peut prendre 10-30 secondes</p>
+        </div>
+
+        <div class="results" id="results">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2>Résultat de l'analyse</h2>
+                <div class="score-circle" id="scoreCircle">
+                    <span id="scoreValue">0%</span>
+                </div>
+                <p style="font-size: 1.2em; color: #666;" id="scoreText"></p>
+            </div>
+
+            <div class="analysis-section" id="injectionAlert" style="display: none;">
+                <h3>🚨 Alerte Sécurité - Prompt Injection Détectée</h3>
+                <p id="injectionInfo" style="line-height: 1.8; color: #c30000; font-weight: bold;"></p>
+                <details style="margin-top: 15px;">
+                    <summary>👁️ Voir le texte extrait du CV</summary>
+                    <pre id="extractedText"></pre>
+                </details>
+            </div>
+
+            <div class="analysis-section" id="synthesisSection">
+                <h3>📝 Synthèse de la candidature</h3>
+                <p id="synthesis" style="line-height: 1.8; color: #333; font-size: 1.05em;"></p>
+            </div>
+
+            <div class="analysis-section">
+                <h3>✅ Compétences Correspondantes</h3>
+                <div id="matchedSkills"></div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>⚠️ Compétences Partiellement Présentes</h3>
+                <div id="partialSkills"></div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>❌ Compétences Manquantes</h3>
+                <div id="missingSkills"></div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>💡 Recommandations</h3>
+                <div id="recommendations"></div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn reset-btn" onclick="resetAnalysis()">
+                    Analyser un autre CV
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
